@@ -58,6 +58,10 @@ Downloads the active `.cfg` / `.conf` files from Moonraker’s `config` folder i
 
 | `tap_klipper_instructions.md` | Tap setup notes |
 
+| `HARDWARE.md` | Hardware state, pin map, and wiring notes — **read before editing pins** |
+
+| `TESTING.md` | Commissioning checklist for the Eco Turbo + SFS changes |
+
 
 
 ## Reference sources

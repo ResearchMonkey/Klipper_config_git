@@ -183,10 +183,11 @@ G28
 ```
 QUAD_GANTRY_LEVEL
 ```
-- [ ] **Expect:** converges as usual, within the `retry_tolerance: 0.0075`.
-      **This also confirms the crossed front-Z remap survived the upload.** If
-      QGL now diverges or a front corner moves the wrong direction, the Z pin
-      swap in `[stepper_z]`/`[stepper_z3]` was lost — see HARDWARE.md.
+- [x] **Passed 2026-08-12** — converged 0.495 → 0.020 → 0.0075 mm in two
+      retries, meeting `retry_tolerance: 0.0075`. This also confirms the crossed
+      front-Z remap is correct and survived the upload. If QGL ever diverges or a
+      front corner moves the wrong direction, the Z pin swap in
+      `[stepper_z]`/`[stepper_z3]` was lost — see HARDWARE.md.
 
 ```
 PROBE_ACCURACY
@@ -217,16 +218,23 @@ you want your old tuning to remain valid.
   ```
   Then `SAVE_CONFIG`.
 
-- [ ] **Hotend PID — re-run with the fan running**, since the blower now pulls
-      far more heat off the block:
+- [ ] **Hotend PID — re-run with the fan OFF.**
   ```
-  M106 S255
+  M107
   ```
   ```
   PID_CALIBRATE HEATER=extruder TARGET=245
   ```
-  Then `SAVE_CONFIG`. Watch for `Heater extruder not heating at expected rate`
-  during a print — that's the symptom of PID tuned without airflow.
+  Then `SAVE_CONFIG`.
+
+  > **Do not tune with the fan at 100%.** Tried on 2026-08-12 and it tripped
+  > `verify_heater` and shut the printer down — the Eco Turbo removes more heat
+  > than the hotend can produce, so it never reaches target. See HARDWARE.md.
+
+- [x] **Maximum sustainable fan percentage** — resolved by fitting a silicone
+      sock. 100% fan holds 245 °C at 0.65 power with ~35% headroom, so **no
+      slicer fan cap is required**. If the sock is ever removed this must be
+      re-tested; see HARDWARE.md for the sockless numbers.
 
 - [ ] **Slicer fan percentages — reconsider.** The Eco Turbo moves substantially
       more air than stock 5015s. Settings tuned for the old fan may over-cool:
